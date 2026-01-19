@@ -1,0 +1,197 @@
+.new {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.newContainer {
+  flex: 1;
+  margin-left: 280px; 
+  padding: 2rem;
+}
+
+.top {
+  padding: 1.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.top h1 {
+  color: #1f2937;
+  font-size: 1.875rem;
+  font-weight: 600;
+}
+
+.bottom {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.left img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.right {
+  flex: 2;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.formInput {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formInput:global(:nth-last-child(-n+3)) {
+  grid-column: span 2;
+}
+
+.formInput label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.formInput input,
+.formInput select,
+.formInput textarea {
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.formInput input:focus,
+.formInput select:focus,
+.formInput textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  ring: 2px solid rgba(99, 102, 241, 0.2);
+}
+
+.formInput textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.icon {
+  font-size: 1.25rem;
+  color: #6366f1;
+}
+
+.submitButton,
+.secondaryButton {
+  grid-column: span 2;
+  padding: 0.75rem 1.5rem;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.secondaryButton {
+  background: #9ca3af;
+  margin-bottom: 0.5rem;
+}
+
+.submitButton:hover,
+.secondaryButton:hover {
+  transform: translateY(-1px);
+}
+
+.submitButton:hover {
+  background: #4f46e5;
+}
+
+.secondaryButton:hover {
+  background: #6b7280;
+}
+
+.errorMessage {
+  grid-column: span 2;
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.readonlyInput {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.fileLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.75rem;
+  border: 1px dashed #6366f1;
+  border-radius: 0.5rem;
+  color: #6366f1;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.fileLabel:hover {
+  background: rgba(99, 102, 241, 0.05);
+  border-color: #4f46e5;
+}
+
+@media (max-width: 1024px) {
+  .bottom {
+    flex-direction: column;
+  }
+
+  .left {
+    margin-bottom: 2rem;
+  }
+
+  .right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .newContainer {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .formInput,
+  .submitButton,
+  .secondaryButton {
+    grid-column: span 1 !important;
+  }
+}

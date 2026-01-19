@@ -1,0 +1,24 @@
+name: User App CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    # Backend Build Verification
+    - name: Build User Backend Docker Image
+      run: docker build ./backend -t user-backend
+      
+    # Frontend Build Verification
+    - name: Build User Frontend Docker Image
+      run: docker build ./frontend -t user-frontend
+
+    # Add deployment steps here (e.g. to Vercel or Render)
